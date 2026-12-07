@@ -42,11 +42,11 @@ h2{font-size:25px;font-weight:400;margin:0}
 .field{display:grid;gap:7px}
 .field.full{grid-column:1/-1}
 label.field-label{font:12px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--rose)}
-input[type=date],input[type=time],select,textarea{width:100%;background:#10090c;color:var(--cream);border:1px solid #68404b;border-radius:10px;padding:12px 13px;min-height:47px}
+input[type=date],input[type=time],input[type=text],select,textarea{width:100%;background:#10090c;color:var(--cream);border:1px solid #68404b;border-radius:10px;padding:12px 13px;min-height:47px}
 textarea{min-height:92px;resize:vertical}
 select option{background:#180e13}
 .note{color:var(--muted);font:12px Arial,sans-serif;margin-top:8px}
-.submit{border:0;border-radius:14px;background:linear-gradient(100deg,#8f1731,#d23c58);color:#fff;padding:17px 22px;font: bold 14px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-shadow:0 12px 30px #8f173155;transition:transform .18s,filter .18s}
+.submit{border:0;border-radius:14px;background:linear-gradient(100deg,#8f1731,#d23c58);color:#fff;padding:17px 22px;font:bold 14px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-shadow:0 12px 30px #8f173155;transition:transform .18s,filter .18s}
 .submit:hover{transform:translateY(-2px);filter:brightness(1.12)}
 .submit:focus-visible{outline:2px solid white;outline-offset:4px}
 .foot{text-align:center;color:#a98e96;font:12px Arial,sans-serif;margin-top:24px}
@@ -61,8 +61,10 @@ select option{background:#180e13}
 .summary-block.wide{grid-column:1/-1}
 .actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}
 .secondary{background:transparent;border:1px solid #9e5061;color:#f6dce1;border-radius:10px;padding:11px 16px;cursor:pointer}
+.notice{display:none;border:1px solid #b94a60;border-radius:14px;background:#211319;padding:18px;text-align:center;margin:0 0 22px}
+.notice h2{color:#f49aaa;margin-bottom:8px}
 @media(max-width:520px){.grid,.fields,.summary{grid-template-columns:1fr}.hero{min-height:340px}.summary-block.wide{grid-column:auto}}
-@media print{body{background:#fff;color:#211319}.wrap{width:100%;padding:0}.hero{min-height:0;box-shadow:none;background:#211319!important;print-color-adjust:exact}.section,form,.intro,.foot,.actions{display:none!important}#result{display:block!important}.result-card{box-shadow:none;print-color-adjust:exact;break-inside:avoid}.summary-block{break-inside:avoid}}
+@media print{body{background:#fff;color:#211319}.wrap{width:100%;padding:0}.hero{min-height:0;box-shadow:none;background:#211319!important;print-color-adjust:exact}.section,form,.intro,.foot,.actions{display:none!important}#result{display:block!important}.result-card{box-shadow:none;print-color-adjust:exact}.summary-block{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -76,63 +78,74 @@ select option{background:#180e13}
     <div class="hero-heart">♥</div>
   </div>
 </header>
+
 <p class="intro">You've been out on the road, so when you're home, I want to spoil you a little. Make your picks below and help me plan our night. Choose as many menu favorites as you want!</p>
 
-<form id="dateForm">
+<div class="notice" id="successNotice" role="status">
+  <h2>Your answers have been submitted! ♥</h2>
+  <p>Thank you, handsome. Your picks are on their way. I can't wait to have you home.</p>
+</div>
+
+<form id="dateForm" action="https://formsubmit.co/Asjah.marie23@gmail.com" method="POST">
+<input type="hidden" name="_subject" value="Nick's Welcome-Home Date Night Picks">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" value="https://asjahb.github.io/nick-date-night/?submitted=1">
+
 <section class="section">
   <div class="section-head"><div class="number">01</div><div><h2>Let's eat, baby.</h2><p class="hint">Check everything you'd like on the menu.</p></div></div>
   <div class="grid">
-    <label class="choice"><input type="checkbox" name="food" value="Hot honey fried shrimp deviled eggs"><span>Hot honey shrimp deviled eggs</span></label>
-    <label class="choice"><input type="checkbox" name="food" value="Homemade crab cakes"><span>Homemade crab cakes</span></label>
-    <label class="choice"><input type="checkbox" name="food" value="Southern fried catfish"><span>Southern fried catfish</span></label>
-    <label class="choice"><input type="checkbox" name="food" value="Creamy Cajun pasta"><span>Creamy Cajun pasta</span></label>
-    <label class="choice"><input type="checkbox" name="food" value="Southern baked mac and cheese"><span>Southern baked mac & cheese</span></label>
-    <label class="choice"><input type="checkbox" name="food" value="Garlic butter green beans"><span>Garlic butter green beans</span></label>
-    <label class="choice"><input type="checkbox" name="food" value="Collard greens"><span>Collard greens</span></label>
-    <label class="choice"><input type="checkbox" name="food" value="Homemade coleslaw"><span>Homemade coleslaw</span></label>
-    <label class="choice"><input type="checkbox" name="food" value="Buttery garlic bread"><span>Buttery garlic bread</span></label>
-    <label class="choice"><input type="checkbox" name="food" value="Surprise me with a side"><span>Surprise me with a side</span></label>
+    <label class="choice"><input type="checkbox" name="Menu" value="Hot honey fried shrimp deviled eggs"><span>Hot honey shrimp deviled eggs</span></label>
+    <label class="choice"><input type="checkbox" name="Menu" value="Homemade crab cakes"><span>Homemade crab cakes</span></label>
+    <label class="choice"><input type="checkbox" name="Menu" value="Southern fried catfish"><span>Southern fried catfish</span></label>
+    <label class="choice"><input type="checkbox" name="Menu" value="Creamy Cajun pasta"><span>Creamy Cajun pasta</span></label>
+    <label class="choice"><input type="checkbox" name="Menu" value="Southern baked mac and cheese"><span>Southern baked mac & cheese</span></label>
+    <label class="choice"><input type="checkbox" name="Menu" value="Garlic butter green beans"><span>Garlic butter green beans</span></label>
+    <label class="choice"><input type="checkbox" name="Menu" value="Collard greens"><span>Collard greens</span></label>
+    <label class="choice"><input type="checkbox" name="Menu" value="Homemade coleslaw"><span>Homemade coleslaw</span></label>
+    <label class="choice"><input type="checkbox" name="Menu" value="Buttery garlic bread"><span>Buttery garlic bread</span></label>
+    <label class="choice"><input type="checkbox" name="Menu" value="Surprise me with a side"><span>Surprise me with a side</span></label>
   </div>
-  <div class="field full" style="margin-top:14px"><label class="field-label" for="foodNote">Anything else you're craving?</label><input id="foodNote" type="text" placeholder="Tell me what sounds good..."></div>
+  <div class="field full" style="margin-top:14px"><label class="field-label" for="foodNote">Anything else you're craving?</label><input id="foodNote" name="Extra food cravings" type="text" placeholder="Tell me what sounds good..."></div>
 </section>
 
 <section class="section">
   <div class="section-head"><div class="number">02</div><div><h2>What are we watching?</h2><p class="hint">Pick a vibe, or choose a specific favorite.</p></div></div>
   <div class="grid">
-    <label class="choice"><input type="checkbox" name="watch" value="Anime night"><span>Anime night</span></label>
-    <label class="choice"><input type="checkbox" name="watch" value="Action movie"><span>Action movie</span></label>
-    <label class="choice"><input type="checkbox" name="watch" value="Comedy"><span>Comedy</span></label>
-    <label class="choice"><input type="checkbox" name="watch" value="Thriller or suspense"><span>Thriller / suspense</span></label>
-    <label class="choice"><input type="checkbox" name="watch" value="Horror"><span>Horror</span></label>
-    <label class="choice"><input type="checkbox" name="watch" value="Romance"><span>Romance (don't act shy)</span></label>
-    <label class="choice"><input type="checkbox" name="watch" value="Surprise me"><span>Surprise me</span></label>
+    <label class="choice"><input type="checkbox" name="Watch preference" value="Anime night"><span>Anime night</span></label>
+    <label class="choice"><input type="checkbox" name="Watch preference" value="Action movie"><span>Action movie</span></label>
+    <label class="choice"><input type="checkbox" name="Watch preference" value="Comedy"><span>Comedy</span></label>
+    <label class="choice"><input type="checkbox" name="Watch preference" value="Thriller or suspense"><span>Thriller / suspense</span></label>
+    <label class="choice"><input type="checkbox" name="Watch preference" value="Horror"><span>Horror</span></label>
+    <label class="choice"><input type="checkbox" name="Watch preference" value="Romance"><span>Romance (don't act shy)</span></label>
+    <label class="choice"><input type="checkbox" name="Watch preference" value="Surprise me"><span>Surprise me</span></label>
   </div>
-  <div class="field full" style="margin-top:14px"><label class="field-label" for="titlePick">Specific anime or movie?</label><input id="titlePick" type="text" placeholder="Jujutsu Kaisen, a Marvel movie, your pick..."></div>
+  <div class="field full" style="margin-top:14px"><label class="field-label" for="titlePick">Specific anime or movie?</label><input id="titlePick" name="Specific anime or movie" type="text" placeholder="Jujutsu Kaisen, a Marvel movie, your pick..."></div>
 </section>
 
 <section class="section">
   <div class="section-head"><div class="number">03</div><div><h2>Pour yourself something.</h2><p class="hint">Cold beer is already a strong contender. 🍺</p></div></div>
   <div class="grid">
-    <label class="choice"><input type="checkbox" name="drink" value="His favorite beer"><span>My favorite beer</span></label>
-    <label class="choice"><input type="checkbox" name="drink" value="Try a new beer"><span>Try a new beer</span></label>
-    <label class="choice"><input type="checkbox" name="drink" value="Whiskey"><span>Whiskey</span></label>
-    <label class="choice"><input type="checkbox" name="drink" value="Tequila"><span>Tequila</span></label>
-    <label class="choice"><input type="checkbox" name="drink" value="Wine"><span>Wine</span></label>
-    <label class="choice"><input type="checkbox" name="drink" value="Something non-alcoholic"><span>Something non-alcoholic</span></label>
-    <label class="choice"><input type="checkbox" name="drink" value="Surprise me"><span>Surprise me</span></label>
+    <label class="choice"><input type="checkbox" name="Drink choice" value="His favorite beer"><span>My favorite beer</span></label>
+    <label class="choice"><input type="checkbox" name="Drink choice" value="Try a new beer"><span>Try a new beer</span></label>
+    <label class="choice"><input type="checkbox" name="Drink choice" value="Whiskey"><span>Whiskey</span></label>
+    <label class="choice"><input type="checkbox" name="Drink choice" value="Tequila"><span>Tequila</span></label>
+    <label class="choice"><input type="checkbox" name="Drink choice" value="Wine"><span>Wine</span></label>
+    <label class="choice"><input type="checkbox" name="Drink choice" value="Something non-alcoholic"><span>Something non-alcoholic</span></label>
+    <label class="choice"><input type="checkbox" name="Drink choice" value="Surprise me"><span>Surprise me</span></label>
   </div>
-  <div class="field full" style="margin-top:14px"><label class="field-label" for="beerPick">If beer, which one?</label><input id="beerPick" type="text" placeholder="Brand, style, or your usual..."></div>
+  <div class="field full" style="margin-top:14px"><label class="field-label" for="beerPick">If beer, which one?</label><input id="beerPick" name="Beer brand or style" type="text" placeholder="Brand, style, or your usual..."></div>
 </section>
 
 <section class="section">
   <div class="section-head"><div class="number">04</div><div><h2>What should I wear?</h2><p class="hint">You get a little say in my outfit. Choose wisely. 😉</p></div></div>
   <div class="grid">
-    <label class="choice"><input type="radio" name="outfit" value="Little black dress"><span>Little black dress</span></label>
-    <label class="choice"><input type="radio" name="outfit" value="Something burgundy or red"><span>Something burgundy / red</span></label>
-    <label class="choice"><input type="radio" name="outfit" value="Cute and cozy"><span>Cute and cozy</span></label>
-    <label class="choice"><input type="radio" name="outfit" value="Something spicy"><span>Something spicy</span></label>
-    <label class="choice"><input type="radio" name="outfit" value="Surprise me"><span>Surprise me</span></label>
-    <label class="choice"><input type="radio" name="outfit" value="Whatever you feel pretty in"><span>Whatever makes you feel pretty</span></label>
+    <label class="choice"><input type="radio" name="Outfit" value="Little black dress"><span>Little black dress</span></label>
+    <label class="choice"><input type="radio" name="Outfit" value="Something burgundy or red"><span>Something burgundy / red</span></label>
+    <label class="choice"><input type="radio" name="Outfit" value="Cute and cozy"><span>Cute and cozy</span></label>
+    <label class="choice"><input type="radio" name="Outfit" value="Something spicy"><span>Something spicy</span></label>
+    <label class="choice"><input type="radio" name="Outfit" value="Surprise me"><span>Surprise me</span></label>
+    <label class="choice"><input type="radio" name="Outfit" value="Whatever makes you feel pretty"><span>Whatever makes you feel pretty</span></label>
   </div>
 </section>
 
@@ -141,7 +154,7 @@ select option{background:#180e13}
   <div class="fields">
     <div class="field full">
       <label class="field-label" for="homeDate">Which day are you expecting to be home?</label>
-      <select id="homeDate" required>
+      <select id="homeDate" name="Expected homecoming" required>
         <option value="">Choose your homecoming date</option>
         <option value="December 15, 2026">December 15, 2026</option>
         <option value="December 18, 2026">December 18, 2026</option>
@@ -151,19 +164,19 @@ select option{background:#180e13}
     </div>
     <div class="field full" id="otherHomeWrap" hidden>
       <label class="field-label" for="otherHome">Your updated homecoming date</label>
-      <input id="otherHome" type="date">
+      <input id="otherHome" name="Updated homecoming date" type="date">
     </div>
     <div class="field">
       <label class="field-label" for="dateDay">What day should we have our date?</label>
-      <input id="dateDay" type="date">
+      <input id="dateDay" name="Preferred date" type="date">
     </div>
     <div class="field">
       <label class="field-label" for="dateTime">What time sounds good?</label>
-      <input id="dateTime" type="time">
+      <input id="dateTime" name="Preferred time" type="time">
     </div>
     <div class="field full">
       <label class="field-label" for="extra">Any special requests for our night?</label>
-      <textarea id="extra" placeholder="Anything else you want me to know..."></textarea>
+      <textarea id="extra" name="Special requests" placeholder="Anything else you want me to know..."></textarea>
     </div>
   </div>
   <p class="note">The date choices are just a starting point. If your plans change, tell me here.</p>
@@ -173,21 +186,21 @@ select option{background:#180e13}
 </form>
 
 <section id="result" aria-live="polite">
-  <div class="result-card" id="resultCard">
+  <div class="result-card">
     <h2>Your date-night picks ❤️</h2>
     <p class="result-sub">A little plan made by you, for us.</p>
-    <p id="sendStatus" role="status" style="text-align:center;font:13px Arial,sans-serif;margin:0 0 18px;color:#f1a0ad">Preparing your picks...</p>
     <div class="summary" id="summary"></div>
     <p class="signature" style="text-align:center;margin-top:25px">I can't wait to have you home. — Daddy's Favorite Girl</p>
   </div>
   <div class="actions">
     <button class="secondary" type="button" id="copyBtn">Copy my answers</button>
     <button class="secondary" type="button" onclick="window.print()">Print / Save as PDF</button>
-    <button class="secondary" type="button" id="editBtn">Edit my picks</button>
   </div>
 </section>
+
 <footer class="foot">Made with love, a little attitude, and a whole lot of anticipation. ♥</footer>
 </main>
+
 <script>
 const form = document.getElementById('dateForm');
 const homeDate = document.getElementById('homeDate');
@@ -197,123 +210,66 @@ homeDate.addEventListener('change', () => {
   otherHomeWrap.hidden = homeDate.value !== 'A different date';
 });
 
-const selected = (name) =>
-  [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(x => x.value);
+function showSubmittedState() {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('submitted') === '1') {
+    document.getElementById('successNotice').style.display = 'block';
+    document.getElementById('successNotice').scrollIntoView({behavior:'smooth', block:'start'});
+    history.replaceState({}, document.title, window.location.pathname);
+  }
+}
+showSubmittedState();
 
-const val = (id) => document.getElementById(id).value.trim();
+const escapeHtml = (s) => String(s).replace(/[&<>"']/g, c => ({
+  '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+}[c]));
 
-let latestSummary = '';
-
-function block(title, content, wide = false) {
+function formatDate(value) {
+  if (!value) return 'Flexible — let’s decide together';
+  return new Date(value + 'T12:00:00').toLocaleDateString(undefined, {
+    weekday:'long', month:'long', day:'numeric', year:'numeric'
+  });
+}
+function formatTime(value) {
+  if (!value) return 'Whenever works for us';
+  return new Date('2000-01-01T' + value).toLocaleTimeString([], {
+    hour:'numeric', minute:'2-digit'
+  });
+}
+function addBlock(title, content, wide=false) {
   return `<div class="summary-block${wide ? ' wide' : ''}">
-    <h3>${title}</h3>
-    <p>${escapeHtml(content || 'No preference — surprise me.')}</p>
+    <h3>${title}</h3><p>${escapeHtml(content || 'No preference — surprise me.')}</p>
   </div>`;
 }
-
-function escapeHtml(s) {
-  return String(s).replace(/[&<>"']/g, c => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;'
-  }[c]));
+function getChecked(name) {
+  return [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(x=>x.value);
 }
+let latestSummary = '';
 
-form.addEventListener('submit', (e) => {
-  e.preventDefault();
-
-  const home = homeDate.value === 'A different date'
-    ? (val('otherHome') || 'Different date — to be confirmed')
-    : homeDate.value;
-
-  const date = val('dateDay')
-    ? new Date(val('dateDay') + 'T12:00:00').toLocaleDateString(undefined, {
-        weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'
-      })
-    : 'Flexible — let’s decide together';
-
-  const time = val('dateTime')
-    ? new Date('2000-01-01T' + val('dateTime')).toLocaleTimeString([], {
-        hour: 'numeric', minute: '2-digit'
-      })
-    : 'Whenever works for us';
-
-  const food = [...selected('food'), val('foodNote')].filter(Boolean).join(', ');
-  const watch = [...selected('watch'), val('titlePick')].filter(Boolean).join(', ');
-  const drinks = [...selected('drink'), val('beerPick')].filter(Boolean).join(', ');
-
-  const outfit =
-    document.querySelector('input[name="outfit"]:checked')?.value || 'Surprise me';
-
-  const extra = val('extra');
-
-  const data = [
-    ['Menu', food || 'Surprise me with dinner'],
-    ['Anime / movie', watch || 'Dealer’s choice'],
-    ['Drink', drinks || 'Surprise me'],
-    ['What I should wear', outfit],
-    ['Expected homecoming', home],
-    ['Our date', date],
-    ['Preferred time', time],
-    ['Special requests', extra || 'Just us and a lovely night.']
+form.addEventListener('submit', () => {
+  const entries = [
+    ['Menu', [...getChecked('Menu'), document.getElementById('foodNote').value.trim()].filter(Boolean).join(', ') || 'Surprise me with dinner'],
+    ['Anime / movie', [...getChecked('Watch preference'), document.getElementById('titlePick').value.trim()].filter(Boolean).join(', ') || 'Dealer’s choice'],
+    ['Drink', [...getChecked('Drink choice'), document.getElementById('beerPick').value.trim()].filter(Boolean).join(', ') || 'Surprise me'],
+    ['What I should wear', document.querySelector('input[name="Outfit"]:checked')?.value || 'Surprise me'],
+    ['Expected homecoming', homeDate.value === 'A different date' ? (document.getElementById('otherHome').value || 'Different date — to be confirmed') : homeDate.value],
+    ['Our date', formatDate(document.getElementById('dateDay').value)],
+    ['Preferred time', formatTime(document.getElementById('dateTime').value)],
+    ['Special requests', document.getElementById('extra').value.trim() || 'Just us and a lovely night.']
   ];
-
-  latestSummary = data.map(([k, v]) => k + ': ' + v).join('\n');
-
-  document.getElementById('summary').innerHTML =
-    data.map(([k, v]) => block(k, v, k === 'Special requests')).join('');
-
-  const status = document.getElementById('sendStatus');
-  document.getElementById('result').style.display = 'block';
-
-  status.textContent = 'Sending your picks...';
-  status.style.color = '#f1a0ad';
-
-  // Remove hidden fields from any previous attempt.
-  form.querySelectorAll('.email-hidden').forEach(el => el.remove());
-
-  // Prepare the email settings.
-  const emailData = [
-    ...data,
-    ['_subject', "Nick's Welcome-Home Date Night Picks"],
-    ['_template', 'table'],
-    ['_captcha', 'false']
-  ];
-
-  // Add every selection as a hidden form field.
-  emailData.forEach(([key, value]) => {
-    const hidden = document.createElement('input');
-    hidden.type = 'hidden';
-    hidden.name = key;
-    hidden.value = value;
-    hidden.className = 'email-hidden';
-    form.appendChild(hidden);
-  });
-
-  status.textContent = 'Your answers are being submitted. ♥';
-
-  // Submit directly to FormSubmit without AJAX.
-  HTMLFormElement.prototype.submit.call(form);
+  latestSummary = entries.map(([k,v])=>k+': '+v).join('\n');
+  document.getElementById('summary').innerHTML = entries.map(([k,v])=>addBlock(k,v,k==='Special requests')).join('');
+  // The browser now performs the normal POST to FormSubmit.
 });
 
 document.getElementById('copyBtn').addEventListener('click', async () => {
-  const b = document.getElementById('copyBtn');
-
+  const button = document.getElementById('copyBtn');
   try {
-    await navigator.clipboard.writeText(
-      "My welcome-home date invitation picks ♥\n\n" + latestSummary
-    );
-    b.textContent = 'Copied! ♥';
+    await navigator.clipboard.writeText("My welcome-home date invitation picks ♥\n\n" + latestSummary);
+    button.textContent = 'Copied! ♥';
   } catch {
-    b.textContent = 'Select and copy the summary above';
+    button.textContent = 'Copy unavailable';
   }
-});
-
-document.getElementById('editBtn').addEventListener('click', () => {
-  document.getElementById('result').style.display = 'none';
-  form.scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
 </script>
 </body>
