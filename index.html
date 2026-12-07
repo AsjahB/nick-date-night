@@ -188,83 +188,150 @@ select option{background:#180e13}
 </section>
 <footer class="foot">Made with love, a little attitude, and a whole lot of anticipation. ♥</footer>
 </main>
-<script>
-const form=document.getElementById('dateForm');
-const homeDate=document.getElementById('homeDate');
-const otherHomeWrap=document.getElementById('otherHomeWrap');
-homeDate.addEventListener('change',()=>{otherHomeWrap.hidden=homeDate.value!=='A different date'});
-const selected=(name)=>[...document.querySelectorAll(`input[name="${name}"]:checked`)].map(x=>x.value);
-const val=(id)=>document.getElementById(id).value.trim();
-let latestSummary='';
-function block(title,content,wide=false){
-  return `<div class="summary-block${wide?' wide':''}"><h3>${title}</h3><p>${escapeHtml(content||'No preference — surprise me.')}</p></div>`;
-}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-form.addEventListener('submit',async e=>{
-  e.preventDefault();
-  const home=homeDate.value==='A different date'?(val('otherHome')||'Different date — to be confirmed'):homeDate.value;
-  const date=val('dateDay')?new Date(val('dateDay')+'T12:00:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'}):'Flexible — let’s decide together';
-  const time=val('dateTime')?new Date('2000-01-01T'+val('dateTime')).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):'Whenever works for us';
-  const food=[...selected('food'),val('foodNote')].filter(Boolean).join(', ');
-  const watch=[...selected('watch'),val('titlePick')].filter(Boolean).join(', ');
-  const drinks=[...selected('drink'),val('beerPick')].filter(Boolean).join(', ');
-  const outfit=document.querySelector('input[name="outfit"]:checked')?.value||'Surprise me';
-  const extra=val('extra');
-  const data=[
-    ['Menu',food||'Surprise me with dinner'],
-    ['Anime / movie',watch||'Dealer’s choice'],
-    ['Drink',drinks||'Surprise me'],
-    ['What I should wear',outfit],
-    ['Expected homecoming',home],
-    ['Our date',date],
-    ['Preferred time',time],
-    ['Special requests',extra||'Just us and a lovely night.']
-  ];
-  latestSummary=data.map(([k,v])=>k+': '+v).join('\n');
-  document.getElementById('summary').innerHTML=data.map(([k,v])=>block(k,v,k==='Special requests')).join('');
-  const result=document.getElementById('result');
-  const status=document.getElementById('sendStatus');
-  result.style.display='block';
-  status.textContent='Sending your picks to her...';
-  status.style.color='#f1a0ad';
-  result.scrollIntoView({behavior:'smooth',block:'start'});
 
-  // Email the completed choices using FormSubmit. The recipient must activate
-  // the first submission through the confirmation email from FormSubmit.
-  const payload={};
-  data.forEach(([key,value])=>payload[key]=value);
-  payload._subject="Nick's Welcome-Home Date Night Picks";
-  payload._template="table";
-  payload._captcha="false";
-  try{
-    const response=await fetch('https://formsubmit.co/ajax/Asjah.marie23@gmail.com',{
-      method:'POST',
-      headers:{'Content-Type':'application/json',Accept:'application/json'},
-      body:JSON.stringify(payload)
-    });
-    const resultData=await response.json();
-    if(response.ok && (resultData.success===true || resultData.success==='true')){
-      status.textContent='Your picks have been sent! ♥';
-      status.style.color='#a9e6bd';
-    }else{
-      status.textContent=(resultData && resultData.message)
-        ? resultData.message
-        : 'Your picks are shown below, but the email service did not confirm delivery. Please try again or copy your answers.';
-      status.style.color='#f2c17d';
+<script>
+const form = document.getElementById('dateForm');
+const homeDate = document.getElementById('homeDate');
+const otherHomeWrap = document.getElementById('otherHomeWrap');
+
+homeDate.addEventListener('change', () => {
+  otherHomeWrap.hidden = homeDate.value !== 'A different date';
+});
+
+const selected = (name) =>
+  [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(x => x.value);
+
+const val = (id) => document.getElementById(id).value.trim();
+
+let latestSummary = '';
+
+function block(title, content, wide = false) {
+  return `<div class="summary-block${wide ? ' wide' : ''}">
+    <h3>${title}</h3>
+    <p>${escapeHtml(content || 'No preference — surprise me.')}</p>
+  </div>`;
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[c]));
+}
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const home = homeDate.value === 'A different date'
+    ? (val('otherHome') || 'Different date — to be confirmed')
+    : homeDate.value;
+
+  const date = val('dateDay')
+    ? new Date(val('dateDay') + 'T12:00:00').toLocaleDateString(undefined, {
+        weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'
+      })
+    : 'Flexible — let’s decide together';
+
+  const time = val('dateTime')
+    ? new Date('2000-01-01T' + val('dateTime')).toLocaleTimeString([], {
+        hour: 'numeric', minute: '2-digit'
+      })
+    : 'Whenever works for us';
+
+  const food = [...selected('food'), val('foodNote')].filter(Boolean).join(', ');
+  const watch = [...selected('watch'), val('titlePick')].filter(Boolean).join(', ');
+  const drinks = [...selected('drink'), val('beerPick')].filter(Boolean).join(', ');
+
+  const outfit =
+    document.querySelector('input[name="outfit"]:checked')?.value || 'Surprise me';
+
+  const extra = val('extra');
+
+  const data = [
+    ['Menu', food || 'Surprise me with dinner'],
+    ['Anime / movie', watch || 'Dealer’s choice'],
+    ['Drink', drinks || 'Surprise me'],
+    ['What I should wear', outfit],
+    ['Expected homecoming', home],
+    ['Our date', date],
+    ['Preferred time', time],
+    ['Special requests', extra || 'Just us and a lovely night.']
+  ];
+
+  latestSummary = data.map(([k, v]) => k + ': ' + v).join('\n');
+
+  document.getElementById('summary').innerHTML =
+    data.map(([k, v]) => block(k, v, k === 'Special requests')).join('');
+
+  const result = document.getElementById('result');
+  const status = document.getElementById('sendStatus');
+
+  result.style.display = 'block';
+  status.textContent = 'Sending your picks to her...';
+  status.style.color = '#f1a0ad';
+
+  result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  const payload = {};
+  data.forEach(([key, value]) => payload[key] = value);
+
+  payload._subject = "Nick's Welcome-Home Date Night Picks";
+  payload._template = 'table';
+  payload._captcha = 'false';
+
+  try {
+    const response = await fetch(
+      'https://formsubmit.co/ajax/Asjah.marie23@gmail.com',
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(payload)
+      }
+    );
+
+    const resultData = await response.json();
+
+    if (
+      response.ok &&
+      (resultData.success === true || resultData.success === 'true')
+    ) {
+      status.textContent = 'Your picks have been sent! ♥';
+      status.style.color = '#a9e6bd';
+    } else {
+      status.textContent = 'Email service response: ' +
+        (resultData.message || 'Delivery was not confirmed.');
+      status.style.color = '#f2c17d';
     }
-  }catch(error){
-    status.textContent='Your picks are shown below, but we could not reach the email service. Please check your connection and try again.';
-    status.style.color='#f2c17d';
+
+  } catch (error) {
+    console.error('Email submission failed:', error);
+    status.textContent = 'Technical error: ' + error.message;
+    status.style.color = '#f2c17d';
   }
 });
-document.getElementById('copyBtn').addEventListener('click',async()=>{
-  const b=document.getElementById('copyBtn');
-  try{await navigator.clipboard.writeText("My welcome-home date invitation picks ♥\n\n"+latestSummary);b.textContent='Copied! ♥';}
-  catch{b.textContent='Select and copy the summary above';}
+
+document.getElementById('copyBtn').addEventListener('click', async () => {
+  const b = document.getElementById('copyBtn');
+
+  try {
+    await navigator.clipboard.writeText(
+      "My welcome-home date invitation picks ♥\n\n" + latestSummary
+    );
+    b.textContent = 'Copied! ♥';
+  } catch {
+    b.textContent = 'Select and copy the summary above';
+  }
 });
-document.getElementById('editBtn').addEventListener('click',()=>{
-  document.getElementById('result').style.display='none';
-  form.scrollIntoView({behavior:'smooth',block:'start'});
+
+document.getElementById('editBtn').addEventListener('click', () => {
+  document.getElementById('result').style.display = 'none';
+  form.scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
 </script>
 </body>
