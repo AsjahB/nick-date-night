@@ -188,7 +188,6 @@ select option{background:#180e13}
 </section>
 <footer class="foot">Made with love, a little attitude, and a whole lot of anticipation. ♥</footer>
 </main>
-
 <script>
 const form = document.getElementById('dateForm');
 const homeDate = document.getElementById('homeDate');
@@ -222,7 +221,7 @@ function escapeHtml(s) {
   }[c]));
 }
 
-form.addEventListener('submit', async (e) => {
+form.addEventListener('submit', (e) => {
   e.preventDefault();
 
   const home = homeDate.value === 'A different date'
@@ -266,54 +265,37 @@ form.addEventListener('submit', async (e) => {
   document.getElementById('summary').innerHTML =
     data.map(([k, v]) => block(k, v, k === 'Special requests')).join('');
 
-  const result = document.getElementById('result');
   const status = document.getElementById('sendStatus');
+  document.getElementById('result').style.display = 'block';
 
-  result.style.display = 'block';
-  status.textContent = 'Sending your picks to her...';
+  status.textContent = 'Sending your picks...';
   status.style.color = '#f1a0ad';
 
-  result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  // Remove hidden fields from any previous attempt.
+  form.querySelectorAll('.email-hidden').forEach(el => el.remove());
 
-  const payload = {};
-  data.forEach(([key, value]) => payload[key] = value);
+  // Prepare the email settings.
+  const emailData = [
+    ...data,
+    ['_subject', "Nick's Welcome-Home Date Night Picks"],
+    ['_template', 'table'],
+    ['_captcha', 'false']
+  ];
 
-  payload._subject = "Nick's Welcome-Home Date Night Picks";
-  payload._template = 'table';
-  payload._captcha = 'false';
+  // Add every selection as a hidden form field.
+  emailData.forEach(([key, value]) => {
+    const hidden = document.createElement('input');
+    hidden.type = 'hidden';
+    hidden.name = key;
+    hidden.value = value;
+    hidden.className = 'email-hidden';
+    form.appendChild(hidden);
+  });
 
-  try {
-    const response = await fetch(
-      'https://formsubmit.co/ajax/Asjah.marie23@gmail.com',
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify(payload)
-      }
-    );
+  status.textContent = 'Your answers are being submitted. ♥';
 
-    const resultData = await response.json();
-
-    if (
-      response.ok &&
-      (resultData.success === true || resultData.success === 'true')
-    ) {
-      status.textContent = 'Your picks have been sent! ♥';
-      status.style.color = '#a9e6bd';
-    } else {
-      status.textContent = 'Email service response: ' +
-        (resultData.message || 'Delivery was not confirmed.');
-      status.style.color = '#f2c17d';
-    }
-
-  } catch (error) {
-    console.error('Email submission failed:', error);
-    status.textContent = 'Technical error: ' + error.message;
-    status.style.color = '#f2c17d';
-  }
+  // Submit directly to FormSubmit without AJAX.
+  HTMLFormElement.prototype.submit.call(form);
 });
 
 document.getElementById('copyBtn').addEventListener('click', async () => {
