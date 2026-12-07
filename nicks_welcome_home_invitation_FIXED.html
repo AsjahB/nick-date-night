@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10090c">
+<title>A Date With Daddy's Favorite Girl</title>
+<style>
+:root{--bg:#10090c;--panel:#1a1015;--panel2:#211319;--red:#b51f3b;--red2:#e0445d;--rose:#f1a0ad;--cream:#f8e9e7;--muted:#c5aeb3;--line:#51303a;--gold:#d6b17a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% -15%,#57202d 0%,#1a0e14 36%,var(--bg) 72%);color:var(--cream);font-family:Georgia,"Times New Roman",serif;line-height:1.55}
+button,input,select,textarea{font:inherit}
+.wrap{width:min(900px,calc(100% - 30px));margin:auto;padding:26px 0 60px}
+.hero{min-height:390px;display:grid;place-items:center;text-align:center;padding:48px 20px 42px;position:relative;overflow:hidden;border:1px solid #6d303e;border-radius:24px;background:linear-gradient(135deg,rgba(12,7,10,.9),rgba(62,14,29,.84)),radial-gradient(circle at 50% 0%,#9e3048,transparent 65%);box-shadow:0 25px 80px #0008}
+.hero:before,.hero:after{content:"✦";position:absolute;color:#e8a4ad88;font-size:34px}
+.hero:before{top:28px;left:35px}.hero:after{bottom:28px;right:35px}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;font:11px Arial,sans-serif;color:var(--rose)}
+h1{font-size:clamp(42px,8vw,76px);line-height:.98;font-weight:400;margin:18px 0 16px}
+h1 em{color:#ef8294;font-style:italic}
+.subtitle{max-width:520px;color:#f0d9dc;font-size:17px;margin:0 auto}
+.signature{margin-top:27px;color:var(--gold);font-style:italic;font-size:18px}
+.hero-heart{font-size:28px;color:#ed667e;margin-top:12px}
+.intro{max-width:650px;text-align:center;color:var(--muted);margin:26px auto 34px;font-size:15px}
+form{display:grid;gap:20px}
+.section{border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#1e1218f2,#140d11f5);padding:clamp(18px,4vw,28px);box-shadow:0 12px 34px #0004}
+.section-head{display:flex;gap:13px;align-items:center;margin-bottom:17px}
+.number{width:35px;height:35px;display:grid;place-items:center;border-radius:50%;background:#581b2b;color:#ffdbe0;border:1px solid #a8485d;font:13px Arial,sans-serif}
+h2{font-size:25px;font-weight:400;margin:0}
+.hint{color:var(--muted);font:13px Arial,sans-serif;margin:4px 0 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:650px){.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.choice{position:relative;display:block;cursor:pointer}
+.choice input{position:absolute;opacity:0;pointer-events:none}
+.choice span{display:flex;align-items:center;gap:10px;min-height:54px;padding:12px 13px;border:1px solid #583541;border-radius:12px;background:#21151b;color:#f3dfe2;transition:.18s ease;font-size:15px}
+.choice span:before{content:"";width:16px;height:16px;flex:0 0 16px;border:1px solid #a66a78;border-radius:4px;background:#10090c}
+.choice input[type=radio]+span:before{border-radius:50%}
+.choice input:checked+span{border-color:#e04c67;background:#411725;box-shadow:inset 0 0 0 1px #e04c6740;color:white}
+.choice input:checked+span:before{background:var(--red2);border-color:#ff9bab;box-shadow:inset 0 0 0 3px #411725}
+.choice input:focus-visible+span{outline:2px solid var(--rose);outline-offset:3px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.field{display:grid;gap:7px}
+.field.full{grid-column:1/-1}
+label.field-label{font:12px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--rose)}
+input[type=date],input[type=time],select,textarea{width:100%;background:#10090c;color:var(--cream);border:1px solid #68404b;border-radius:10px;padding:12px 13px;min-height:47px}
+textarea{min-height:92px;resize:vertical}
+select option{background:#180e13}
+.note{color:var(--muted);font:12px Arial,sans-serif;margin-top:8px}
+.submit{border:0;border-radius:14px;background:linear-gradient(100deg,#8f1731,#d23c58);color:#fff;padding:17px 22px;font: bold 14px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-shadow:0 12px 30px #8f173155;transition:transform .18s,filter .18s}
+.submit:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.submit:focus-visible{outline:2px solid white;outline-offset:4px}
+.foot{text-align:center;color:#a98e96;font:12px Arial,sans-serif;margin-top:24px}
+#result{display:none;margin-top:28px}
+.result-card{border:1px solid #b94a60;border-radius:20px;background:linear-gradient(145deg,#26121a,#120b10);padding:clamp(20px,5vw,36px);box-shadow:0 20px 70px #0008}
+.result-card h2{text-align:center;font-size:32px;color:#f49aaa;margin-bottom:5px}
+.result-sub{text-align:center;color:var(--muted);margin:0 0 24px}
+.summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.summary-block{background:#10090c88;border:1px solid #51303a;border-radius:12px;padding:14px}
+.summary-block h3{margin:0 0 8px;color:var(--rose);font:12px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.summary-block p{margin:0;white-space:pre-line}
+.summary-block.wide{grid-column:1/-1}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+.secondary{background:transparent;border:1px solid #9e5061;color:#f6dce1;border-radius:10px;padding:11px 16px;cursor:pointer}
+@media(max-width:520px){.grid,.fields,.summary{grid-template-columns:1fr}.hero{min-height:340px}.summary-block.wide{grid-column:auto}}
+@media print{body{background:#fff;color:#211319}.wrap{width:100%;padding:0}.hero{min-height:0;box-shadow:none;background:#211319!important;print-color-adjust:exact}.section,form,.intro,.foot,.actions{display:none!important}#result{display:block!important}.result-card{box-shadow:none;print-color-adjust:exact;break-inside:avoid}.summary-block{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="hero">
+  <div>
+    <div class="eyebrow">An invitation made just for you</div>
+    <h1>You're invited<br><em>handsome.</em></h1>
+    <p class="subtitle">One welcome-home dinner. A little indulgence. A lot of us.</p>
+    <div class="signature">Love, Daddy's Favorite Girl</div>
+    <div class="hero-heart">♥</div>
+  </div>
+</header>
+<p class="intro">You've been out on the road, so when you're home, I want to spoil you a little. Make your picks below and help me plan our night. Choose as many menu favorites as you want!</p>
+
+<form id="dateForm">
+<section class="section">
+  <div class="section-head"><div class="number">01</div><div><h2>Let's eat, baby.</h2><p class="hint">Check everything you'd like on the menu.</p></div></div>
+  <div class="grid">
+    <label class="choice"><input type="checkbox" name="food" value="Hot honey fried shrimp deviled eggs"><span>Hot honey shrimp deviled eggs</span></label>
+    <label class="choice"><input type="checkbox" name="food" value="Homemade crab cakes"><span>Homemade crab cakes</span></label>
+    <label class="choice"><input type="checkbox" name="food" value="Southern fried catfish"><span>Southern fried catfish</span></label>
+    <label class="choice"><input type="checkbox" name="food" value="Creamy Cajun pasta"><span>Creamy Cajun pasta</span></label>
+    <label class="choice"><input type="checkbox" name="food" value="Southern baked mac and cheese"><span>Southern baked mac & cheese</span></label>
+    <label class="choice"><input type="checkbox" name="food" value="Garlic butter green beans"><span>Garlic butter green beans</span></label>
+    <label class="choice"><input type="checkbox" name="food" value="Collard greens"><span>Collard greens</span></label>
+    <label class="choice"><input type="checkbox" name="food" value="Homemade coleslaw"><span>Homemade coleslaw</span></label>
+    <label class="choice"><input type="checkbox" name="food" value="Buttery garlic bread"><span>Buttery garlic bread</span></label>
+    <label class="choice"><input type="checkbox" name="food" value="Surprise me with a side"><span>Surprise me with a side</span></label>
+  </div>
+  <div class="field full" style="margin-top:14px"><label class="field-label" for="foodNote">Anything else you're craving?</label><input id="foodNote" type="text" placeholder="Tell me what sounds good..."></div>
+</section>
+
+<section class="section">
+  <div class="section-head"><div class="number">02</div><div><h2>What are we watching?</h2><p class="hint">Pick a vibe, or choose a specific favorite.</p></div></div>
+  <div class="grid">
+    <label class="choice"><input type="checkbox" name="watch" value="Anime night"><span>Anime night</span></label>
+    <label class="choice"><input type="checkbox" name="watch" value="Action movie"><span>Action movie</span></label>
+    <label class="choice"><input type="checkbox" name="watch" value="Comedy"><span>Comedy</span></label>
+    <label class="choice"><input type="checkbox" name="watch" value="Thriller or suspense"><span>Thriller / suspense</span></label>
+    <label class="choice"><input type="checkbox" name="watch" value="Horror"><span>Horror</span></label>
+    <label class="choice"><input type="checkbox" name="watch" value="Romance"><span>Romance (don't act shy)</span></label>
+    <label class="choice"><input type="checkbox" name="watch" value="Surprise me"><span>Surprise me</span></label>
+  </div>
+  <div class="field full" style="margin-top:14px"><label class="field-label" for="titlePick">Specific anime or movie?</label><input id="titlePick" type="text" placeholder="Jujutsu Kaisen, a Marvel movie, your pick..."></div>
+</section>
+
+<section class="section">
+  <div class="section-head"><div class="number">03</div><div><h2>Pour yourself something.</h2><p class="hint">Cold beer is already a strong contender. 🍺</p></div></div>
+  <div class="grid">
+    <label class="choice"><input type="checkbox" name="drink" value="His favorite beer"><span>My favorite beer</span></label>
+    <label class="choice"><input type="checkbox" name="drink" value="Try a new beer"><span>Try a new beer</span></label>
+    <label class="choice"><input type="checkbox" name="drink" value="Whiskey"><span>Whiskey</span></label>
+    <label class="choice"><input type="checkbox" name="drink" value="Tequila"><span>Tequila</span></label>
+    <label class="choice"><input type="checkbox" name="drink" value="Wine"><span>Wine</span></label>
+    <label class="choice"><input type="checkbox" name="drink" value="Something non-alcoholic"><span>Something non-alcoholic</span></label>
+    <label class="choice"><input type="checkbox" name="drink" value="Surprise me"><span>Surprise me</span></label>
+  </div>
+  <div class="field full" style="margin-top:14px"><label class="field-label" for="beerPick">If beer, which one?</label><input id="beerPick" type="text" placeholder="Brand, style, or your usual..."></div>
+</section>
+
+<section class="section">
+  <div class="section-head"><div class="number">04</div><div><h2>What should I wear?</h2><p class="hint">You get a little say in my outfit. Choose wisely. 😉</p></div></div>
+  <div class="grid">
+    <label class="choice"><input type="radio" name="outfit" value="Little black dress"><span>Little black dress</span></label>
+    <label class="choice"><input type="radio" name="outfit" value="Something burgundy or red"><span>Something burgundy / red</span></label>
+    <label class="choice"><input type="radio" name="outfit" value="Cute and cozy"><span>Cute and cozy</span></label>
+    <label class="choice"><input type="radio" name="outfit" value="Something spicy"><span>Something spicy</span></label>
+    <label class="choice"><input type="radio" name="outfit" value="Surprise me"><span>Surprise me</span></label>
+    <label class="choice"><input type="radio" name="outfit" value="Whatever you feel pretty in"><span>Whatever makes you feel pretty</span></label>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head"><div class="number">05</div><div><h2>Let's make it official.</h2><p class="hint">Tell me when you're getting home and when you'd like our date.</p></div></div>
+  <div class="fields">
+    <div class="field full">
+      <label class="field-label" for="homeDate">Which day are you expecting to be home?</label>
+      <select id="homeDate" required>
+        <option value="">Choose your homecoming date</option>
+        <option value="December 15, 2026">December 15, 2026</option>
+        <option value="December 18, 2026">December 18, 2026</option>
+        <option value="Not sure yet">Not sure yet</option>
+        <option value="A different date">A different date</option>
+      </select>
+    </div>
+    <div class="field full" id="otherHomeWrap" hidden>
+      <label class="field-label" for="otherHome">Your updated homecoming date</label>
+      <input id="otherHome" type="date">
+    </div>
+    <div class="field">
+      <label class="field-label" for="dateDay">What day should we have our date?</label>
+      <input id="dateDay" type="date">
+    </div>
+    <div class="field">
+      <label class="field-label" for="dateTime">What time sounds good?</label>
+      <input id="dateTime" type="time">
+    </div>
+    <div class="field full">
+      <label class="field-label" for="extra">Any special requests for our night?</label>
+      <textarea id="extra" placeholder="Anything else you want me to know..."></textarea>
+    </div>
+  </div>
+  <p class="note">The date choices are just a starting point. If your plans change, tell me here.</p>
+</section>
+
+<button class="submit" type="submit">Send my date-night picks ♥</button>
+</form>
+
+<section id="result" aria-live="polite">
+  <div class="result-card" id="resultCard">
+    <h2>Your date-night picks ❤️</h2>
+    <p class="result-sub">A little plan made by you, for us.</p>
+    <p id="sendStatus" role="status" style="text-align:center;font:13px Arial,sans-serif;margin:0 0 18px;color:#f1a0ad">Preparing your picks...</p>
+    <div class="summary" id="summary"></div>
+    <p class="signature" style="text-align:center;margin-top:25px">I can't wait to have you home. — Daddy's Favorite Girl</p>
+  </div>
+  <div class="actions">
+    <button class="secondary" type="button" id="copyBtn">Copy my answers</button>
+    <button class="secondary" type="button" onclick="window.print()">Print / Save as PDF</button>
+    <button class="secondary" type="button" id="editBtn">Edit my picks</button>
+  </div>
+</section>
+<footer class="foot">Made with love, a little attitude, and a whole lot of anticipation. ♥</footer>
+</main>
+<script>
+const form=document.getElementById('dateForm');
+const homeDate=document.getElementById('homeDate');
+const otherHomeWrap=document.getElementById('otherHomeWrap');
+homeDate.addEventListener('change',()=>{otherHomeWrap.hidden=homeDate.value!=='A different date'});
+const selected=(name)=>[...document.querySelectorAll(`input[name="${name}"]:checked`)].map(x=>x.value);
+const val=(id)=>document.getElementById(id).value.trim();
+let latestSummary='';
+function block(title,content,wide=false){
+  return `<div class="summary-block${wide?' wide':''}"><h3>${title}</h3><p>${escapeHtml(content||'No preference — surprise me.')}</p></div>`;
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const home=homeDate.value==='A different date'?(val('otherHome')||'Different date — to be confirmed'):homeDate.value;
+  const date=val('dateDay')?new Date(val('dateDay')+'T12:00:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'}):'Flexible — let’s decide together';
+  const time=val('dateTime')?new Date('2000-01-01T'+val('dateTime')).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):'Whenever works for us';
+  const food=[...selected('food'),val('foodNote')].filter(Boolean).join(', ');
+  const watch=[...selected('watch'),val('titlePick')].filter(Boolean).join(', ');
+  const drinks=[...selected('drink'),val('beerPick')].filter(Boolean).join(', ');
+  const outfit=document.querySelector('input[name="outfit"]:checked')?.value||'Surprise me';
+  const extra=val('extra');
+  const data=[
+    ['Menu',food||'Surprise me with dinner'],
+    ['Anime / movie',watch||'Dealer’s choice'],
+    ['Drink',drinks||'Surprise me'],
+    ['What I should wear',outfit],
+    ['Expected homecoming',home],
+    ['Our date',date],
+    ['Preferred time',time],
+    ['Special requests',extra||'Just us and a lovely night.']
+  ];
+  latestSummary=data.map(([k,v])=>k+': '+v).join('\n');
+  document.getElementById('summary').innerHTML=data.map(([k,v])=>block(k,v,k==='Special requests')).join('');
+  const result=document.getElementById('result');
+  const status=document.getElementById('sendStatus');
+  result.style.display='block';
+  status.textContent='Sending your picks to her...';
+  status.style.color='#f1a0ad';
+  result.scrollIntoView({behavior:'smooth',block:'start'});
+
+  // Email the completed choices using FormSubmit. The recipient must activate
+  // the first submission through the confirmation email from FormSubmit.
+  const payload={};
+  data.forEach(([key,value])=>payload[key]=value);
+  payload._subject="Nick's Welcome-Home Date Night Picks";
+  payload._template="table";
+  payload._captcha="false";
+  try{
+    const response=await fetch('https://formsubmit.co/ajax/Asjah.marie23@gmail.com',{
+      method:'POST',
+      headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify(payload)
+    });
+    const resultData=await response.json();
+    if(response.ok && (resultData.success===true || resultData.success==='true')){
+      status.textContent='Your picks have been sent! ♥';
+      status.style.color='#a9e6bd';
+    }else{
+      status.textContent=(resultData && resultData.message)
+        ? resultData.message
+        : 'Your picks are shown below, but the email service did not confirm delivery. Please try again or copy your answers.';
+      status.style.color='#f2c17d';
+    }
+  }catch(error){
+    status.textContent='Your picks are shown below, but we could not reach the email service. Please check your connection and try again.';
+    status.style.color='#f2c17d';
+  }
+});
+document.getElementById('copyBtn').addEventListener('click',async()=>{
+  const b=document.getElementById('copyBtn');
+  try{await navigator.clipboard.writeText("My welcome-home date invitation picks ♥\n\n"+latestSummary);b.textContent='Copied! ♥';}
+  catch{b.textContent='Select and copy the summary above';}
+});
+document.getElementById('editBtn').addEventListener('click',()=>{
+  document.getElementById('result').style.display='none';
+  form.scrollIntoView({behavior:'smooth',block:'start'});
+});
+</script>
+</body>
+</html>
