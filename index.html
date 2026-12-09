@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -49,6 +50,7 @@ select option{background:#180e13}
 .submit{border:0;border-radius:14px;background:linear-gradient(100deg,#8f1731,#d23c58);color:#fff;padding:17px 22px;font:bold 14px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-shadow:0 12px 30px #8f173155;transition:transform .18s,filter .18s}
 .submit:hover{transform:translateY(-2px);filter:brightness(1.12)}
 .submit:focus-visible{outline:2px solid white;outline-offset:4px}
+.submit:disabled{opacity:.65;cursor:wait;transform:none}
 .foot{text-align:center;color:#a98e96;font:12px Arial,sans-serif;margin-top:24px}
 #result{display:none;margin-top:28px}
 .result-card{border:1px solid #b94a60;border-radius:20px;background:linear-gradient(145deg,#26121a,#120b10);padding:clamp(20px,5vw,36px);box-shadow:0 20px 70px #0008}
@@ -86,11 +88,7 @@ select option{background:#180e13}
   <p>Thank you, handsome. Your picks are on their way. I can't wait to have you home.</p>
 </div>
 
-<form id="dateForm" action="https://formsubmit.co/Asjah.marie23@gmail.com" method="POST">
-<input type="hidden" name="_subject" value="Nick's Welcome-Home Date Night Picks">
-<input type="hidden" name="_template" value="table">
-<input type="hidden" name="_captcha" value="false">
-<input type="hidden" name="_next" value="https://asjahb.github.io/nick-date-night/?submitted=1">
+<form id="dateForm">
 
 <section class="section">
   <div class="section-head"><div class="number">01</div><div><h2>Let's eat, baby.</h2><p class="hint">Check everything you'd like on the menu.</p></div></div>
@@ -182,6 +180,7 @@ select option{background:#180e13}
   <p class="note">The date choices are just a starting point. If your plans change, tell me here.</p>
 </section>
 
+<p id="submitStatus" class="note" role="status" aria-live="polite"></p>
 <button class="submit" type="submit">Send my date-night picks ♥</button>
 </form>
 
@@ -210,16 +209,6 @@ homeDate.addEventListener('change', () => {
   otherHomeWrap.hidden = homeDate.value !== 'A different date';
 });
 
-function showSubmittedState() {
-  const params = new URLSearchParams(window.location.search);
-  if (params.get('submitted') === '1') {
-    document.getElementById('successNotice').style.display = 'block';
-    document.getElementById('successNotice').scrollIntoView({behavior:'smooth', block:'start'});
-    history.replaceState({}, document.title, window.location.pathname);
-  }
-}
-showSubmittedState();
-
 const escapeHtml = (s) => String(s).replace(/[&<>"']/g, c => ({
   '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
 }[c]));
@@ -230,23 +219,39 @@ function formatDate(value) {
     weekday:'long', month:'long', day:'numeric', year:'numeric'
   });
 }
+
 function formatTime(value) {
   if (!value) return 'Whenever works for us';
   return new Date('2000-01-01T' + value).toLocaleTimeString([], {
     hour:'numeric', minute:'2-digit'
   });
 }
+
 function addBlock(title, content, wide=false) {
   return `<div class="summary-block${wide ? ' wide' : ''}">
     <h3>${title}</h3><p>${escapeHtml(content || 'No preference — surprise me.')}</p>
   </div>`;
 }
+
 function getChecked(name) {
   return [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(x=>x.value);
 }
+
 let latestSummary = '';
 
-form.addEventListener('submit', () => {
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const button = form.querySelector('.submit');
+  const status = document.getElementById('submitStatus');
+
+  if (!form.reportValidity()) return;
+
+  button.disabled = true;
+  button.textContent = 'Sending your picks...';
+  status.textContent = 'Sending your answers...';
+  status.style.color = '#f1a0ad';
+
   const entries = [
     ['Menu', [...getChecked('Menu'), document.getElementById('foodNote').value.trim()].filter(Boolean).join(', ') || 'Surprise me with dinner'],
     ['Anime / movie', [...getChecked('Watch preference'), document.getElementById('titlePick').value.trim()].filter(Boolean).join(', ') || 'Dealer’s choice'],
@@ -257,9 +262,63 @@ form.addEventListener('submit', () => {
     ['Preferred time', formatTime(document.getElementById('dateTime').value)],
     ['Special requests', document.getElementById('extra').value.trim() || 'Just us and a lovely night.']
   ];
-  latestSummary = entries.map(([k,v])=>k+': '+v).join('\n');
-  document.getElementById('summary').innerHTML = entries.map(([k,v])=>addBlock(k,v,k==='Special requests')).join('');
-  // The browser now performs the normal POST to FormSubmit.
+
+  latestSummary = entries.map(([k,v]) => k + ': ' + v).join('\n');
+
+  document.getElementById('summary').innerHTML =
+    entries.map(([k,v]) => addBlock(k,v,k === 'Special requests')).join('');
+
+  const formData = new FormData(form);
+  const payload = {};
+
+  for (const [key, value] of formData.entries()) {
+    if (payload[key]) {
+      payload[key] += ', ' + value;
+    } else {
+      payload[key] = value;
+    }
+  }
+
+  payload.access_key = '7800c905-0ec3-4a02-b65b-e070d56cbbd6';
+  payload.subject = "Nick's Welcome-Home Date Night Picks";
+  payload.from_name = "Daddy's Favorite Girl";
+  payload.message = latestSummary;
+
+  try {
+    const response = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify(payload)
+    });
+
+    const result = await response.json();
+
+    if (response.ok && result.success) {
+      status.textContent = 'Your picks have been sent successfully! ♥';
+      status.style.color = '#a9e6bd';
+
+      document.getElementById('result').style.display = 'block';
+      document.getElementById('successNotice').style.display = 'block';
+
+      document.getElementById('result').scrollIntoView({
+        behavior: 'smooth'
+      });
+    } else {
+      status.textContent = result.message || 'We could not send your picks. Please try again.';
+      status.style.color = '#f2c17d';
+    }
+
+  } catch (error) {
+    status.textContent = 'Connection error. Please check your internet and try again.';
+    status.style.color = '#f2c17d';
+
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Send my date-night picks ♥';
+  }
 });
 
 document.getElementById('copyBtn').addEventListener('click', async () => {
